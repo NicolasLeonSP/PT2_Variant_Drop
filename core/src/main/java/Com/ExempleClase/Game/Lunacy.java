@@ -15,8 +15,6 @@ public class Lunacy extends Image {
     @Override
     public void act(float delta) {
         super.act(delta);
-        if ( getY() == 0 )
-            getParent().removeActor(this);
     }
     public boolean inDante(Dante dante) {
         Rectangle rectangleDroplet = new Rectangle(getX(), getY(), getWidth(), getHeight());

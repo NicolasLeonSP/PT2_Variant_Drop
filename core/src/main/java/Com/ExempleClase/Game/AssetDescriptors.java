@@ -5,12 +5,16 @@ import com.badlogic.gdx.assets.AssetDescriptor;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 public class AssetDescriptors {
 
     public static final AssetDescriptor<Texture> bucketTexture = new AssetDescriptor<>("dante2.png",Texture.class);
     public static final AssetDescriptor<Texture> dropletTexture = new AssetDescriptor<>("lunacy.png", Texture.class);
     public static final AssetDescriptor<Texture> background = new AssetDescriptor<>("background.png", Texture.class);
-    public static final AssetDescriptor<Music> rainMusic = new AssetDescriptor<>("music.mp3", Music.class);
+    public static final AssetDescriptor<Music> music = new AssetDescriptor<>("music.mp3", Music.class);
+    public static final AssetDescriptor<Music> musicGameOver = new AssetDescriptor<>("music_game_over.mp3", Music.class);
     public static final AssetDescriptor<Sound> dropSound = new AssetDescriptor<>("lunacy.mp3", Sound.class);
+    public static final AssetDescriptor<BitmapFont> mainFont = new AssetDescriptor<>("font/Bitcount_Grid_Double.fnt", BitmapFont.class);
+
 }

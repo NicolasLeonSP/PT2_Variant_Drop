@@ -8,11 +8,8 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.TimeUtils;
 
-import java.util.Iterator;
-
 public class LunacyHandler extends Group {
     private long lastDropletTime;
-    private final long DROPLET_TIME_INTERVAL = 1000000000;
     private final Texture texture;
     private final Sound dropSound;
 
@@ -31,7 +28,8 @@ public class LunacyHandler extends Group {
     }
 
     private void spawnDroplet() {
-        if ( TimeUtils.nanoTime() - lastDropletTime > DROPLET_TIME_INTERVAL ){
+        long DROPLET_TIME_INTERVAL = 1000000000;
+        if ( TimeUtils.nanoTime() - lastDropletTime > DROPLET_TIME_INTERVAL){
             lastDropletTime = TimeUtils.nanoTime();
             Lunacy lunacy = new Lunacy(texture);
             lunacy.addAction(Actions.moveTo(lunacy.getX(), 0,2));
@@ -41,15 +39,26 @@ public class LunacyHandler extends Group {
     public boolean collectDroplet(Dante dante) {
         boolean result = false;
 
-        Iterator<Actor> it = getChildren().iterator();
-
-        while ( it.hasNext()) {
-            Lunacy lunacy = (Lunacy) it.next();
-            if ( lunacy.inDante(dante) ) {
+        for (Actor actor : getChildren()) {
+            Lunacy lunacy = (Lunacy) actor;
+            if (lunacy.inDante(dante)) {
                 removeActor(lunacy);
                 result = true;
                 dropSound.play();
             }
+        }
+        return result;
+    }
+
+    public boolean checkGroundCollision() {
+        boolean result = false;
+        for (Actor actor : getChildren()) {
+                Lunacy lunacy = (Lunacy) actor;
+                if (lunacy.getY() <= 0) {
+                    removeActor(lunacy);
+                    result = true;
+                }
+
         }
         return result;
     }

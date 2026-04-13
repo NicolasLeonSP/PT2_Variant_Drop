@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 public class MainMenu implements Screen {
@@ -22,7 +23,6 @@ public class MainMenu implements Screen {
 
     @Override
     public void show() {
-
     }
 
     @Override
@@ -34,10 +34,9 @@ public class MainMenu implements Screen {
 
         mainGame.batch.begin();
         //draw text. Remember that x and y are in meters
-
-        mainGame.font.draw(mainGame.batch, "¡¡Bienvenido a Lunacy Collector!! ", 0, 3f);
-        mainGame.font.getData().setScale(0.03f);
-        mainGame.font.draw(mainGame.batch, "¡Presiona donde puedas para iniciar!", 0, 1);
+        mainGame.font.draw(mainGame.batch, "Bienvenido a Lunacy Collector!! ", 0, 3f);
+        mainGame.font.getData().setScale(0.005f);
+        mainGame.font.draw(mainGame.batch, "Presiona donde puedas para iniciar!", 0, 1);
 
         mainGame.batch.end();
 

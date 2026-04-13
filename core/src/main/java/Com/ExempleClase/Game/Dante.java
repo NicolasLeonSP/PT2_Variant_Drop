@@ -7,7 +7,7 @@ public class Dante extends Image {
 
     public Dante(Texture texture) {
         super(texture);
-        setPosition(800 / 2 - 100 / 2, 0);
+        setPosition((float) 800 / 2 - (float) 100 / 2, 0);
         setSize(100, 100);
     }
 
