@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 public class Lunacy extends Image {
 
@@ -26,5 +27,9 @@ public class Lunacy extends Image {
         Rectangle rectangleDroplet = new Rectangle(getX(), getY(), getWidth(), getHeight());
         Rectangle rectangleBucket = new Rectangle(dante.getX(), dante.getY(), dante.getWidth(), dante.getHeight());
         return rectangleDroplet.overlaps(rectangleBucket);
+    }
+
+    public void changeTexture(Texture textureNew){
+        setDrawable(new TextureRegionDrawable(textureNew));
     }
 }

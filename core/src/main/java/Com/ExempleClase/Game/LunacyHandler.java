@@ -65,6 +65,12 @@ public class LunacyHandler extends Group {
         return result;
     }
 
+    public void resetTexture(Texture texture){
+        for (Actor actor : getChildren()) {
+            Lunacy lunacy = (Lunacy) actor;
+            lunacy.changeTexture(texture);
+        }
+    }
     public boolean checkGroundCollision() {
         boolean result = false;
         for (Actor actor : getChildren()) {

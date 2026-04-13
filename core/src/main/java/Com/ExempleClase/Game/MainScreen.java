@@ -94,6 +94,7 @@ public class MainScreen implements Screen {
             stage.act(delta);
             stage.draw();
         }
+
         private void checkLevelUp() {
             int newLevel = (lunacyGathered / lunacyPorNivel) + 1;
 
@@ -111,6 +112,9 @@ public class MainScreen implements Screen {
                 }
                 if (isLunacyInverted) {
                     mainGame.assetManager.get(AssetDescriptors.invertSound).play();
+                    lunacyDrops.resetTexture(mainGame.assetManager.get(AssetDescriptors.lunacyInvTexture));
+                } else {
+                    lunacyDrops.resetTexture(mainGame.assetManager.get(AssetDescriptors.lunacyTexture));
                 }
             }
         }
