@@ -14,8 +14,9 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 public class MainScreen implements Screen {
         final MainGame mainGame;
         final Stage stage;
-        final AssetManager assetManager = new AssetManager();
-        final int MAX_LIVES = 3;
+        final int vidasMaximas = 3;
+        final int lunacyPorNivel = 10;
+    public boolean isMovementInverted = false;
 
         BitmapFont font;
         Music limbusMusic;
@@ -24,7 +25,8 @@ public class MainScreen implements Screen {
         LunacyHandler lunacyDrops;
 
         int lunacyGathered;
-        int lives = MAX_LIVES;
+        int lives = vidasMaximas;
+        int currentLevel = 1;
 
 
         public MainScreen(final MainGame game) {
@@ -39,12 +41,11 @@ public class MainScreen implements Screen {
 
         @Override
         public void show() {
-            loadAssets();
-            font = assetManager.get(AssetDescriptors.mainFont);
-            limbusMusic = assetManager.get(AssetDescriptors.music);
+            font = mainGame.assetManager.get(AssetDescriptors.mainFont);
+            limbusMusic = mainGame.assetManager.get(AssetDescriptors.music);
             limbusMusic.setLooping(true);
-            lunacyDrops = new LunacyHandler(assetManager);
-            dante = new Dante(assetManager.get(AssetDescriptors.bucketTexture));
+            lunacyDrops = new LunacyHandler(mainGame.assetManager);
+            dante = new Dante(mainGame.assetManager.get(AssetDescriptors.bucketTexture));
             stage.addActor(lunacyDrops);
             stage.addActor(dante);
             Gdx.input.setInputProcessor(new InputHandler(this));
@@ -53,20 +54,19 @@ public class MainScreen implements Screen {
 
         @Override
         public void render(float delta) {
-            // Esperem a que estiguin carregats els assets
-            while ( !assetManager.update() ) {
-                assetManager.getProgress();
-            }
-
-            limbusMusic = assetManager.get(AssetDescriptors.music);
-            fons = assetManager.get(AssetDescriptors.background);
+            limbusMusic = mainGame.assetManager.get(AssetDescriptors.music);
+            fons = mainGame.assetManager.get(AssetDescriptors.background);
 
             ScreenUtils.clear(0, 0, 0.2f, 1);
             if ( lunacyDrops.collectDroplet(dante) ) {
                 lunacyGathered++;
+                checkLevelUp();
             }
             if ( lunacyDrops.checkGroundCollision() ) {
                 lives--;
+                if (lives > 0) {
+                    mainGame.assetManager.get(AssetDescriptors.hurtSound).play();
+                }
             }
 
             if (lives <= 0) {
@@ -78,23 +78,25 @@ public class MainScreen implements Screen {
             stage.getBatch().begin();
 
             stage.getBatch().draw(fons ,0,0);
-            font.draw(stage.getBatch(), "Lunacy recogida: " + lunacyGathered, 10,460);
+            font.draw(stage.getBatch(), "Lunacy: " + lunacyGathered + " | Nivel: " + currentLevel, 10, 460);
             font.getData().setScale(0.35f);
-            font.draw(stage.getBatch(), "Vidas restantes: " + lives, 510,460);
-            stage.getBatch().end();
+            font.draw(stage.getBatch(), "Vidas: " + lives, 630, 460);stage.getBatch().end();
 
             stage.act(delta);
             stage.draw();
         }
+        private void checkLevelUp() {
+            int newLevel = (lunacyGathered / lunacyPorNivel) + 1;
 
-        private void loadAssets() {
-            assetManager.load(AssetDescriptors.bucketTexture);
-            assetManager.load(AssetDescriptors.dropletTexture);
-            assetManager.load(AssetDescriptors.background);
-            assetManager.load(AssetDescriptors.dropSound);
-            assetManager.load(AssetDescriptors.music);
-            assetManager.load(AssetDescriptors.mainFont);
-            assetManager.finishLoading();
+            if (newLevel > currentLevel) {
+                currentLevel = newLevel;
+                float speedMultiplier = 1.0f + (currentLevel * 0.2f);
+                lunacyDrops.setmultiplicadorVelocidad(speedMultiplier);
+                isMovementInverted = currentLevel % 3 == 0;
+                if (isMovementInverted) {
+                    mainGame.assetManager.get(AssetDescriptors.invertSound).play();
+                }
+            }
         }
 
         @Override
@@ -116,7 +118,6 @@ public class MainScreen implements Screen {
 
         @Override
         public void dispose() {
-            assetManager.dispose(); ;
         }
     }
 

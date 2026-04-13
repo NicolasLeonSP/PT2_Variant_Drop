@@ -15,6 +15,8 @@ public class AssetDescriptors {
     public static final AssetDescriptor<Music> music = new AssetDescriptor<>("music.mp3", Music.class);
     public static final AssetDescriptor<Music> musicGameOver = new AssetDescriptor<>("music_game_over.mp3", Music.class);
     public static final AssetDescriptor<Sound> dropSound = new AssetDescriptor<>("lunacy.mp3", Sound.class);
+    public static final AssetDescriptor<Sound> hurtSound = new AssetDescriptor<>("hurt.mp3", Sound.class);
+    public static final AssetDescriptor<Sound> invertSound = new AssetDescriptor<>("invertControls.mp3", Sound.class);
     public static final AssetDescriptor<BitmapFont> mainFont = new AssetDescriptor<>("font/Bitcount_Grid_Double.fnt", BitmapFont.class);
 
 }

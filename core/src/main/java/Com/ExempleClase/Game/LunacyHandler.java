@@ -12,6 +12,7 @@ public class LunacyHandler extends Group {
     private long lastDropletTime;
     private final Texture texture;
     private final Sound dropSound;
+    private float multiplicadorVelocidad = 1.0f;
 
     public LunacyHandler(AssetManager assetManager) {
         texture = assetManager.get(AssetDescriptors.dropletTexture);
@@ -21,6 +22,10 @@ public class LunacyHandler extends Group {
 
     }
 
+    public void setmultiplicadorVelocidad(float multiplicador) {
+        this.multiplicadorVelocidad = multiplicador;
+    }
+
     @Override
     public void act(float delta) {
         super.act(delta);
@@ -28,11 +33,13 @@ public class LunacyHandler extends Group {
     }
 
     private void spawnDroplet() {
-        long DROPLET_TIME_INTERVAL = 1000000000;
-        if ( TimeUtils.nanoTime() - lastDropletTime > DROPLET_TIME_INTERVAL){
+        long baseInterval = 1000000000L;
+        long currentSpawnInterval = (long) (baseInterval / multiplicadorVelocidad);
+        if ( TimeUtils.nanoTime() - lastDropletTime > currentSpawnInterval){
             lastDropletTime = TimeUtils.nanoTime();
             Lunacy lunacy = new Lunacy(texture);
-            lunacy.addAction(Actions.moveTo(lunacy.getX(), 0,2));
+            float fallDuration = 2.0f / multiplicadorVelocidad;
+            lunacy.addAction(Actions.moveTo(lunacy.getX(), 0,fallDuration));
             addActor(lunacy);
         }
     }

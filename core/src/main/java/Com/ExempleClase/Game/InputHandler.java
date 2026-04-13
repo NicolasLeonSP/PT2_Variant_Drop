@@ -38,7 +38,12 @@ public class InputHandler implements InputProcessor {
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         // Obtenim la posició en la càmera 800x480 a partir de la posició tocada de la pantalla
         Vector3 vector = mainScreen.stage.getCamera().unproject(new Vector3(screenX, screenY, 0));
-        float x = vector.x - 64/2;
+        float x;
+        if (mainScreen.isMovementInverted) {
+            x = 800 - vector.x - 64/2;
+        } else {
+            x = vector.x - 64/2;
+        }
         // Rectifiquem en cas que la galleda surti per la dreta o esquerra de la pantalla
         if ( x < 0 )
             x = 0;
@@ -66,7 +71,12 @@ public class InputHandler implements InputProcessor {
 
         // Obtenim la posició en la càmera 800x480 a partir de la posició tocada de la pantalla
         Vector3 vector = mainScreen.stage.getCamera().unproject(new Vector3(screenX, screenY, 0));
-        float x = vector.x - 100/2;
+        float x;
+        if (mainScreen.isMovementInverted) {
+            x = worldWidth - vector.x - 100/2;
+        } else {
+            x = vector.x - 100/2;
+        }
         // Rectifiquem en cas que la galleda surti per la dreta o esquerra de la pantalla
         if ( x < 0 )
             x = 0;

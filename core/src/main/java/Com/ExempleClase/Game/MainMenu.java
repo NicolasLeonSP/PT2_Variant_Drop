@@ -41,7 +41,7 @@ public class MainMenu implements Screen {
         mainGame.batch.end();
 
         if (Gdx.input.isTouched()) {
-            mainGame.setScreen(new MainScreen(mainGame));
+            mainGame.setScreen(new PantallaCarga(mainGame));
             dispose();
         }
     }

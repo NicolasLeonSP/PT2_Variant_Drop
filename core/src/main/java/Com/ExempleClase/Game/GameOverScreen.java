@@ -12,7 +12,6 @@ public class GameOverScreen implements Screen {
     final MainGame game;
     OrthographicCamera camera;
     int score;
-    final AssetManager assetManager = new AssetManager();
     Music limbusMusic;
 
     public GameOverScreen(final MainGame game, int score) {
@@ -24,9 +23,9 @@ public class GameOverScreen implements Screen {
 
     @Override
     public void show() {
-        loadAssets();
-        limbusMusic = assetManager.get(AssetDescriptors.musicGameOver);
+        limbusMusic = game.assetManager.get(AssetDescriptors.musicGameOver);
         limbusMusic.setLooping(true);
+        limbusMusic.play();
 
     }
 
@@ -72,9 +71,4 @@ public class GameOverScreen implements Screen {
     }
 
     @Override public void dispose() { }
-
-    private void loadAssets() {
-        assetManager.load(AssetDescriptors.musicGameOver);
-        assetManager.finishLoading();
-    }
 }
