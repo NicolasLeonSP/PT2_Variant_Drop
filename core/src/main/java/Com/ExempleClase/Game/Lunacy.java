@@ -7,14 +7,20 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 
 public class Lunacy extends Image {
 
-    public Lunacy(Texture texture) {
+    private boolean invertido;
+
+    public Lunacy(Texture texture, boolean inv) {
         super(texture);
+        this.invertido = inv;
         setPosition(MathUtils.random(0, 800-64), 480-64);
         setSize(64, 64);
     }
     @Override
     public void act(float delta) {
         super.act(delta);
+    }
+    public boolean getInvertido() {
+        return invertido;
     }
     public boolean inDante(Dante dante) {
         Rectangle rectangleDroplet = new Rectangle(getX(), getY(), getWidth(), getHeight());

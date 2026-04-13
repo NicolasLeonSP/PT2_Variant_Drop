@@ -6,7 +6,6 @@ import com.badlogic.gdx.math.Vector3;
 public class InputHandler implements InputProcessor {
     private MainScreen mainScreen;
 
-
     public InputHandler(MainScreen mainScreen) {
         this.mainScreen = mainScreen;
     }
@@ -67,7 +66,6 @@ public class InputHandler implements InputProcessor {
     public boolean touchDragged(int screenX, int screenY, int pointer)
     {
         float worldWidth = mainScreen.stage.getWidth();
-        float worldHeight = mainScreen.stage.getHeight();
 
         // Obtenim la posició en la càmera 800x480 a partir de la posició tocada de la pantalla
         Vector3 vector = mainScreen.stage.getCamera().unproject(new Vector3(screenX, screenY, 0));

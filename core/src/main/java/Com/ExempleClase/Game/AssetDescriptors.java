@@ -9,8 +9,10 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 public class AssetDescriptors {
 
-    public static final AssetDescriptor<Texture> bucketTexture = new AssetDescriptor<>("dante2.png",Texture.class);
-    public static final AssetDescriptor<Texture> dropletTexture = new AssetDescriptor<>("lunacy.png", Texture.class);
+    public static final AssetDescriptor<Texture> danteTexture = new AssetDescriptor<>("dante.png",Texture.class);
+    public static final AssetDescriptor<Texture> danteInvTexture = new AssetDescriptor<>("danteInv.png",Texture.class);
+    public static final AssetDescriptor<Texture> lunacyTexture = new AssetDescriptor<>("lunacy.png", Texture.class);
+    public static final AssetDescriptor<Texture> lunacyInvTexture = new AssetDescriptor<>("lunacyInverted.png", Texture.class);
     public static final AssetDescriptor<Texture> background = new AssetDescriptor<>("background.png", Texture.class);
     public static final AssetDescriptor<Music> music = new AssetDescriptor<>("music.mp3", Music.class);
     public static final AssetDescriptor<Music> musicGameOver = new AssetDescriptor<>("music_game_over.mp3", Music.class);

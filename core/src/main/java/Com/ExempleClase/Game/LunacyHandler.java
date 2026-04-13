@@ -10,13 +10,15 @@ import com.badlogic.gdx.utils.TimeUtils;
 
 public class LunacyHandler extends Group {
     private long lastDropletTime;
-    private final Texture texture;
+    final MainScreen mainScreen;
+    private Texture texture;
     private final Sound dropSound;
     private float multiplicadorVelocidad = 1.0f;
 
-    public LunacyHandler(AssetManager assetManager) {
-        texture = assetManager.get(AssetDescriptors.dropletTexture);
-        dropSound = assetManager.get(AssetDescriptors.dropSound);
+    public LunacyHandler(MainScreen mainScreen) {
+        this.mainScreen = mainScreen;
+        texture = mainScreen.mainGame.assetManager.get(AssetDescriptors.lunacyTexture);
+        dropSound = mainScreen.mainGame.assetManager.get(AssetDescriptors.dropSound);
         lastDropletTime = TimeUtils.nanoTime();
         spawnDroplet();
 
@@ -29,6 +31,12 @@ public class LunacyHandler extends Group {
     @Override
     public void act(float delta) {
         super.act(delta);
+        if (mainScreen.isLunacyInverted) {
+            texture = mainScreen.mainGame.assetManager.get(AssetDescriptors.lunacyInvTexture);
+        }
+        else {
+            texture = mainScreen.mainGame.assetManager.get(AssetDescriptors.lunacyTexture);
+        }
         spawnDroplet();
     }
 
@@ -37,7 +45,7 @@ public class LunacyHandler extends Group {
         long currentSpawnInterval = (long) (baseInterval / multiplicadorVelocidad);
         if ( TimeUtils.nanoTime() - lastDropletTime > currentSpawnInterval){
             lastDropletTime = TimeUtils.nanoTime();
-            Lunacy lunacy = new Lunacy(texture);
+            Lunacy lunacy = new Lunacy(texture, mainScreen.isLunacyInverted);
             float fallDuration = 2.0f / multiplicadorVelocidad;
             lunacy.addAction(Actions.moveTo(lunacy.getX(), 0,fallDuration));
             addActor(lunacy);
@@ -65,7 +73,6 @@ public class LunacyHandler extends Group {
                     removeActor(lunacy);
                     result = true;
                 }
-
         }
         return result;
     }

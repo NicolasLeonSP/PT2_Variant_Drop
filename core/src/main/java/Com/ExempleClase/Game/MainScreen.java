@@ -2,7 +2,6 @@ package Com.ExempleClase.Game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -16,7 +15,8 @@ public class MainScreen implements Screen {
         final Stage stage;
         final int vidasMaximas = 3;
         final int lunacyPorNivel = 10;
-    public boolean isMovementInverted = false;
+        public boolean isMovementInverted = false;
+        public boolean isLunacyInverted = false;
 
         BitmapFont font;
         Music limbusMusic;
@@ -44,8 +44,8 @@ public class MainScreen implements Screen {
             font = mainGame.assetManager.get(AssetDescriptors.mainFont);
             limbusMusic = mainGame.assetManager.get(AssetDescriptors.music);
             limbusMusic.setLooping(true);
-            lunacyDrops = new LunacyHandler(mainGame.assetManager);
-            dante = new Dante(mainGame.assetManager.get(AssetDescriptors.bucketTexture));
+            lunacyDrops = new LunacyHandler(this);
+            dante = new Dante(mainGame.assetManager.get(AssetDescriptors.danteTexture));
             stage.addActor(lunacyDrops);
             stage.addActor(dante);
             Gdx.input.setInputProcessor(new InputHandler(this));
@@ -59,11 +59,20 @@ public class MainScreen implements Screen {
 
             ScreenUtils.clear(0, 0, 0.2f, 1);
             if ( lunacyDrops.collectDroplet(dante) ) {
-                lunacyGathered++;
-                checkLevelUp();
+                if (isLunacyInverted) {
+                    lives--;
+                } else {
+                    lunacyGathered++;
+                    checkLevelUp();
+                }
             }
             if ( lunacyDrops.checkGroundCollision() ) {
-                lives--;
+                if (isLunacyInverted) {
+                    lunacyGathered++;
+                    checkLevelUp();
+                } else {
+                    lives--;
+                }
                 if (lives > 0) {
                     mainGame.assetManager.get(AssetDescriptors.hurtSound).play();
                 }
@@ -93,7 +102,14 @@ public class MainScreen implements Screen {
                 float speedMultiplier = 1.0f + (currentLevel * 0.2f);
                 lunacyDrops.setmultiplicadorVelocidad(speedMultiplier);
                 isMovementInverted = currentLevel % 3 == 0;
+                isLunacyInverted = currentLevel % 5 == 0;
                 if (isMovementInverted) {
+                    mainGame.assetManager.get(AssetDescriptors.invertSound).play();
+                    dante.changeTexture(mainGame.assetManager.get(AssetDescriptors.danteInvTexture));
+                } else {
+                    dante.changeTexture(mainGame.assetManager.get(AssetDescriptors.danteTexture));
+                }
+                if (isLunacyInverted) {
                     mainGame.assetManager.get(AssetDescriptors.invertSound).play();
                 }
             }

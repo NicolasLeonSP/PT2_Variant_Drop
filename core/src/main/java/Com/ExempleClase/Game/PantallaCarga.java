@@ -1,11 +1,7 @@
 package Com.ExempleClase.Game;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 public class PantallaCarga implements Screen{
     final MainGame mainGame;
@@ -20,8 +16,10 @@ public class PantallaCarga implements Screen{
 
     @Override
     public void show() {
-        mainGame.assetManager.load(AssetDescriptors.bucketTexture);
-        mainGame.assetManager.load(AssetDescriptors.dropletTexture);
+        mainGame.assetManager.load(AssetDescriptors.danteTexture);
+        mainGame.assetManager.load(AssetDescriptors.danteInvTexture);
+        mainGame.assetManager.load(AssetDescriptors.lunacyTexture);
+        mainGame.assetManager.load(AssetDescriptors.lunacyInvTexture);
         mainGame.assetManager.load(AssetDescriptors.background);
         mainGame.assetManager.load(AssetDescriptors.dropSound);
         mainGame.assetManager.load(AssetDescriptors.hurtSound);
